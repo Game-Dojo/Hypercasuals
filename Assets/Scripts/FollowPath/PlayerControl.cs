@@ -7,6 +7,7 @@ namespace FollowPath
     public class PlayerControl : MonoBehaviour
     {
         [SerializeField] private InputActionReference tapAction;
+        
         private CinemachineSplineCart _splineCart;
         private SplineAutoDolly.FixedSpeed _dolly;
 
@@ -15,7 +16,6 @@ namespace FollowPath
         private void Awake()
         {
             _splineCart = GetComponent<CinemachineSplineCart>();
-            
         }
 
         private void Start()
@@ -29,7 +29,7 @@ namespace FollowPath
             tapAction.action.performed += OnTap;
             tapAction.action.canceled += OnRelease;
         }
-        
+
         private void OnTap(InputAction.CallbackContext obj)
         {
             //print("Tapped");
@@ -41,7 +41,7 @@ namespace FollowPath
             //print("Released");
             if (_dolly != null) _dolly.Speed = _initialSpeed;
         }
-        
+
         private void OnDisable()
         {
             tapAction.action.performed -= OnTap;
